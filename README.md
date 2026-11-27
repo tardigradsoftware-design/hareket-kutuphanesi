@@ -30,3 +30,11 @@ node examples/render.mjs examples/demo.html demo.mp4 --blur
 
 ## Lisans
 Kod ve metinler MIT. Örnek videolar/promptlar için dizindeki kaynak sayfalara bakın.
+
+## Sayı ve grafikler (Remotion)
+`examples/remotion/index.jsx`: **Sayac** (halka + yaylı sayaç), **Cubuk** (sıralı büyüyen çubuklar), **Zaman** (zaman çizelgesi). Şeffaf PNG kare dizisi olarak render edilip herhangi bir HTML sahnesine gömülür:
+```
+npm i remotion @remotion/bundler @remotion/renderer react react-dom @fontsource/anton @fontsource/inter @fontsource/jetbrains-mono
+node examples/remotion/render.mjs Sayac '{"deger":30,"birim":"GÜN","ust":"İTİRAZ SÜRESİ"}' cikti/sayac
+```
+Kural: yalnızca senaryodaki gerçek rakamlar; uydurma veri yok. Remotion zor gelirse HyperFrames.
