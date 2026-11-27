@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#F2EEE6;font-family:Inter,system-ui,sans-serif}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#yazi{position:absolute;top:260px;width:100%;text-align:center;white-space:nowrap;font:900 130px/1 Anton,Impact,'Arial Black',sans-serif;color:#151515}
+#yazi b{display:inline-block;transform-origin:50% 100%}#yazi b.v{color:#E8402F}
+#kutu{position:absolute;left:260px;top:600px;width:200px;height:200px;border-radius:30%;background:#E8402F;transform-origin:50% 100%}
+#not{position:absolute;top:900px;width:100%;text-align:center;font:700 64px 'Caveat',cursive;color:#151515}
+svg{position:absolute;inset:0}path{fill:none;stroke:#E8402F;stroke-width:9;stroke-linecap:round}
+#koyu{position:absolute;inset:0;background:#1B1A19;display:none}#koyu h1{position:absolute;top:560px;width:100%;text-align:center;color:#F2EEE6;font:900 120px Impact,sans-serif;margin:0}
+canvas{position:absolute;inset:0;width:720px;height:1280px;mix-blend-mode:overlay;opacity:.45}
+</style></head><body>
+<div id="cam"><div id="yazi"></div><div id="kutu"></div><div id="not"></div><svg width="720" height="1280"><path id="p"/></svg></div>
+<div id="koyu"><h1>SONRAKİ SAHNE</h1></div><canvas id="g" width="360" height="640"></canvas>
+<script src="../skills/hareket/scripts/hareket.js"></script>
+<script>
+const S = 'HAREKET', V = 'KET';
+document.getElementById('yazi').innerHTML = [...S].map((c, i) => `<b class="${i >= S.length - V.length ? 'v' : ''}">${c}</b>`).join('');
+const P = document.getElementById('p'); P.setAttribute('d', H.daire(360, 700, 150, 135, 7));
+window.SURE = 4.2;
+window.frame = t => {
+  [...document.querySelectorAll('#yazi b')].forEach((b, j) => { const g = H.harfGiris((t - .1 - j * .025) / .34); b.style.opacity = g.op; b.style.transform = `translateY(${g.y}px) scale(${g.sx},${g.sy})`; });
+  const d = H.dus(t - .6); document.getElementById('kutu').style.cssText += `;opacity:${d.op};transform:translateY(${d.y}px) rotate(${d.r}deg) scale(${d.sx},${d.sy})`;
+  H.ciz(P, H.eo((t - 1.3) / .45));
+  document.getElementById('not').textContent = H.daktilo('kalemle çizilir…', t, 1.6, 16);
+  H.tasma(document.getElementById('koyu'), t, { t0: 3.0, ac: .32, x: 360, y: 700 });
+  document.getElementById('cam').style.transform = H.kamera(t, { vurusT: t < .6 ? .1 : .6 });
+  H.gren(document.getElementById('g'), Math.round(t * 30));
+};
+</script></body></html>
